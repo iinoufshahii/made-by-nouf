@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gulnar Room</title>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' https: blob: data:; img-src 'self' data: blob:; font-src 'self' data:; object-src 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="kit.css">
+<style>
+:root{color-scheme:light;--deep:#2a0512;--wine:#5c0d2a;--red:#dc1836;--blush:#ffd3cf;--ink:#2a0512}
+html.lenis{scroll-behavior:auto;height:auto}.lenis.lenis-stopped{overflow:hidden}
+body{background:var(--deep);color:#fff;font:400 20px/1.45 "Alegreya Sans",system-ui,sans-serif}
+h1,h2,h3,.big{font-family:Philosopher,"Alegreya Sans",sans-serif;font-weight:700;line-height:1;letter-spacing:-.02em}h1,h2{font-size:clamp(44px,7.4vw,118px)}h3{font-size:clamp(28px,3vw,44px)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}
+.wrap{max-width:1500px}
+header{position:fixed;inset:0 0 auto;z-index:6;mix-blend-mode:normal}header .wrap{display:flex;align-items:center;gap:10px;height:76px}.logo{margin-right:auto;font:400 32px/1.7 Gulzar,serif;text-decoration:none;height:50px;padding:0 20px;background:var(--wine);border-radius:99px;display:flex;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 26px;border:0;border-radius:99px;background:#fff;color:var(--ink);font-weight:700;font-size:19px;text-decoration:none;transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .2s}.btn:active,.add:active{transform:scale(.96)}.btn.red{background:var(--red);color:#fff}.btn.line{background:none;box-shadow:inset 0 0 0 2px currentColor;color:inherit}.btn[disabled]{background:#ecd3d8;color:#7a5560;cursor:not-allowed}
+.act{position:relative}.act .stick{position:relative;height:100svh;min-height:560px;overflow:hidden}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.act .stick::after{content:"";position:absolute;inset:0;background:linear-gradient(#2a051200 35%,#2a0512e8)}
+.open{position:absolute;z-index:1;inset:auto 0 clamp(40px,7vh,84px)}.open p{font-size:clamp(20px,1.8vw,27px);margin-top:16px;max-width:36ch}
+.cur{position:absolute;z-index:2;inset:0 auto 0 0;width:50%;overflow:hidden;transform-origin:0 0;will-change:transform}.cur.r{inset:0 0 0 auto;transform-origin:100% 0}.cur>div{position:absolute;inset:0 auto 0 0;width:200%;display:grid;place-items:center;color:var(--blush);background:repeating-linear-gradient(90deg,#4a0a22 0,#6d1233 3.1%,#8b1a41 4.4%,#5c0d2a 5.6%,#4a0a22 6.25%)}.cur.r>div{left:-100%}
+.cur svg{position:absolute;width:min(94vw,112vh);opacity:.9}.cur .big{position:relative;font-size:clamp(76px,17vw,290px);color:#fff;letter-spacing:-.045em;line-height:.86;text-align:center;white-space:nowrap}
+.first{position:absolute;z-index:3;inset:auto 0 clamp(26px,5vh,54px);display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding-inline:18px;font-size:clamp(18px,1.5vw,22px)}.first p{background:var(--deep);border-radius:99px;padding:10px 24px}
+.still .cur{transform:scaleX(.05)}.still .first{display:none}
+.mehndi{background:var(--blush);color:var(--ink);position:relative;overflow:clip}.row0{display:flex;align-items:center;gap:clamp(30px,5vw,90px);position:relative;width:max-content;height:100svh;min-height:600px;padding-inline:max(18px,6vw)}
+.row0 .lead{width:min(560px,80vw);flex:none}.row0 .lead p{margin-top:20px;font-size:clamp(20px,1.6vw,25px)}
+.vine{position:absolute;left:0;top:0;height:100%;color:var(--red);pointer-events:none}
+.sty{position:relative;flex:none;width:clamp(270px,46svh,470px)}.sty:nth-of-type(odd){margin-top:9svh}.sty:nth-of-type(even){margin-top:-7svh}.sty .im{aspect-ratio:.8;overflow:hidden;border-radius:240px 240px 0 0}.sty img{width:100%;height:100%;object-fit:cover}.sty h3{margin-top:14px}.sty div:last-child{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}.sty p{line-height:1.25}.sty p b{display:block;font-size:24px}
+.add{flex:none;min-height:48px;min-width:104px;border:0;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;padding:6px 20px;transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .2s}.add[aria-pressed=true]{background:var(--red)}
+.svc{padding-block:clamp(70px,11vw,170px)}.svc .grp{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:20px clamp(24px,5vw,90px);margin-top:clamp(46px,6vw,96px);align-items:start}.svc .grp>div:first-child{position:sticky;top:90px}.svc .grp img{width:100%;aspect-ratio:1.4;object-fit:cover;border-radius:18px;margin-top:18px}.svc .grp h3{font-size:clamp(34px,4vw,60px)}
+.ser{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 20px;align-items:center;border-bottom:1px solid #8d3a55;padding:18px 0}.ser h4{margin:0;font:700 clamp(25px,2.7vw,40px)/1.05 Philosopher,sans-serif;letter-spacing:-.015em}.ser small{display:block;font:400 18px/1.4 "Alegreya Sans",sans-serif;letter-spacing:0;color:#f3bcc6;margin-top:3px}.ser b{font-size:23px}.svc .add{background:#fff;color:var(--ink)}.svc .add[aria-pressed=true]{background:var(--red);color:#fff}
+.only{background:var(--red)}.only .in2{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:110px}.only h2{font-size:clamp(38px,6.3vw,104px);line-height:1.04}.only h2 span{display:inline-block}
+.only ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px clamp(20px,3vw,48px);margin-top:clamp(34px,5vw,76px)}.only li h3{font-size:28px;line-height:1.05}.only li p{margin-top:10px;font-size:20px}
+.end{position:relative;overflow:hidden;padding-block:clamp(80px,12vw,190px) 60px;background:var(--wine)}.end>svg{position:absolute;right:-16vw;top:50%;width:min(86vw,980px);translate:0 -50%;color:#7f2145}.end .wrap{position:relative}.end .two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(24px,4vw,64px);margin-top:44px}.end h3{font-size:28px;margin-bottom:8px}.end .btn{margin-top:30px}.credit{margin-top:clamp(50px,8vw,120px);font-size:17px;color:#ffd9df;max-width:none}.credit+.credit{margin-top:6px}body.has .end{padding-bottom:130px}
+.sheet{background:#fff;color:var(--ink)}.grab h2{font-size:32px;padding-right:56px}.sheet :focus-visible{outline-color:var(--red)}.x{position:absolute;right:12px;top:14px;width:46px;height:46px;border:0;border-radius:50%;background:var(--blush);font-size:25px;line-height:1}
+.ln{display:flex;gap:10px;align-items:center;border-bottom:1px solid #ecc6cc;min-height:50px}.ln span{flex:1}.ln button{border:0;background:none;width:44px;height:44px;font-size:22px;color:var(--wine);margin-right:-12px}.tot{display:flex;justify-content:space-between;align-items:end;margin:18px 0 16px}.tot b{font-size:34px;line-height:1}
+.q{font-weight:700;margin:22px 0 10px}.days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.days button,.tm{border:2px solid #ecc6cc;background:#fff;border-radius:14px;font-weight:700;padding:6px 2px}.days button{min-height:64px;line-height:1.2}.days small{display:block;font-weight:400;font-size:16px}.tms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tm{min-height:48px}.tm:disabled{background:#f7eef0;border-color:#f7eef0;color:#7a5560;text-decoration:line-through;cursor:not-allowed}.days [aria-pressed=true],.tm[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:#fff}
+.msg{background:var(--blush);border-radius:20px 20px 20px 4px;padding:16px 18px;white-space:pre-line;user-select:text}.sheet .btn{width:100%;margin-top:12px}.say2{min-height:1.6em;margin-top:10px;font-weight:700;color:var(--wine)}.fine{font-size:17px;margin-top:12px}
+.dock{position:fixed;inset:auto 0 max(18px,env(safe-area-inset-bottom));z-index:5;pointer-events:none;transition:transform .35s cubic-bezier(.23,1,.32,1),visibility .35s}.dock.off{transform:translateY(150%);visibility:hidden}.dock button{pointer-events:auto;display:flex;align-items:center;gap:26px;margin:auto;border:0;border-radius:99px;background:#fff;color:var(--ink);padding:8px 9px 8px 28px;text-align:left;line-height:1.15;box-shadow:0 10px 40px #2a051266}.dock b{font-size:24px;display:block}.dock small{font-size:16px}.dock i{font-style:normal;font-weight:700;background:var(--red);color:#fff;border-radius:99px;padding:14px 24px}
+@media(hover:hover) and (pointer:fine){.btn:not([disabled]):hover{background:var(--blush)}.btn.red:not([disabled]):hover{background:#c5122e}.btn.line:hover{background:#ffffff1c}.add:hover,.add[aria-pressed=true]:hover{background:var(--red);color:#fff}}
+@media(max-width:900px){.only ul{grid-template-columns:1fr 1fr}.svc .grp{grid-template-columns:minmax(0,1fr)}.svc .grp>div:first-child{position:static}.end .two{grid-template-columns:minmax(0,1fr)}
+.row0{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px 14px;width:auto;height:auto;padding-block:90px 80px}.row0 .lead{width:auto;grid-column:1/-1}.sty{width:auto}.sty:nth-of-type(n){margin:0}.sty:nth-of-type(even){margin-top:50px}.sty div:last-child{display:block}.sty .add{margin-top:10px;width:100%}.vine{display:none}}
+@media(min-width:901px){body:not(.moves) .mehndi{overflow-x:auto}}
+@media(max-width:560px){.only ul{grid-template-columns:minmax(0,1fr)}.ser{grid-template-columns:minmax(0,1fr) auto}.ser b{grid-row:2}.ser h4{grid-column:1/-1}.ser b{grid-column:1}.dock button{width:calc(100% - 32px);justify-content:space-between}header .btn{min-height:46px;padding-inline:20px}.cur .big{font-size:25vw}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#top" aria-label="Gulnar Room, back to the top"><span lang="ur" dir="rtl">گلنار</span></a><button type="button" class="btn" data-open>Plan a visit</button></div></header>
+<main id="top">
+<section class="act" id="act"><div class="stick"><img class="photo" src="img/hero.webp" alt="Many hands in a circle, covered in fresh mehndi, over yellow kurtas" width="1700" height="1130">
+<div class="open"><div class="wrap"><h1>A salon with the curtain drawn</h1><p>Hair, skin, threading and mehndi. Only women work here and only women come in.</p></div></div>
+<div class="cur l" aria-hidden="true"><div><svg data-m viewBox="-500 -500 1000 1000"></svg><span class="big">Gulnar<br>Room</span></div></div><div class="cur r" aria-hidden="true"><div><svg data-m viewBox="-500 -500 1000 1000"></svg><span class="big">Gulnar<br>Room</span></div></div>
+<div class="first" id="first"><p>A women-only salon in Mumbai (concept). Scroll to open the curtain.</p></div></div></section>
+
+<section class="mehndi" id="mehndi" aria-label="Mehndi styles"><div class="row0" id="row0"><svg class="vine" id="vine" aria-hidden="true"></svg><div class="lead"><h2>Mehndi, from one vine to a whole arm</h2><p>Henna powder, water, sugar and essential oil, mixed the night before. We don't use “black henna”, because the dye often added to it can burn skin.</p></div></div></section>
+
+<section class="svc" id="svc"><div class="wrap"><h2>Everything else</h2><div id="list"></div></div></section>
+
+<section class="only" id="only"><div class="wrap in2"><h2 id="lit">The door is locked. The curtain comes first. Nobody walks in.</h2><ul><li><h3>Deliveries wait outside</h3><p>The door stays locked during appointments.</p></li><li><h3>Nothing to see from the street</h3><p>You're covered when the door opens.</p></li><li><h3>No photos of you</h3><p>We photograph finished mehndi only if you ask, and send it to you alone.</p></li><li><h3>Time to pray</h3><p>A clean corner with a mat, a place for wudu, and no rush.</p></li></ul></div></section>
+
+<section class="end" id="see"><svg data-m viewBox="-500 -500 1000 1000" aria-hidden="true"></svg><div class="wrap"><h2>Come and see us</h2><button type="button" class="btn red" data-open>Pick a day and time</button><div class="two"><div><h3>Hours</h3><p>Tuesday to Sunday, 11 AM to 8 PM. Closed on Monday.</p></div><div><h3>Where</h3><p>First floor, Example House, Mumbai (sample address). Ring the bell marked Gulnar.</p></div><div><h3>Your details</h3><p>This page doesn't ask for any. We keep your number and visit notes only to run your appointments, and delete them when you ask.</p></div></div><p class="credit">Concept site by Nouf Shah. Gulnar Room is invented, so its services and prices are samples. Nothing here is sent or stored.</p><p class="credit">Stock photos from Unsplash: Vitaliy Lyubezhanin, Fas Khan, Artawkrn, Adam Winger, Rosa Rafael and Guilherme Petri. Motion with GSAP and Lenis.</p></div></section>
+</main>
+<div class="dock off" id="dock"><button type="button" data-open><span><b id="db"></b><small id="ds"></small></span><i>Pick a time</i></button></div>
+<dialog id="dlg" aria-labelledby="dt"><div class="sheet"><div class="grab"><h2 id="dt">Your visit</h2><button type="button" class="x" data-close aria-label="Close">×</button></div><div class="in" id="din" data-lenis-prevent></div></div></dialog>
+<script src="motion.js"></script><script src="kit.js"></script><script src="gsap.min.js"></script><script src="ScrollTrigger.min.js"></script><script src="lenis.min.js"></script>
+<script>
+{
+const {$,rs,hm}=K;
+// ---- Services and booking
+const S={Mehndi:[['Vine mehndi',500,30,'One trail, quick and light','vine','A vine of mehndi running down a hand'],['Mandala mehndi',700,45,'A round on each hand','mandala','A round mehndi pattern on a palm'],['Full palm mehndi',1200,75,'Filled in, to the wrist','jaali','A palm filled with mehndi'],['Bridal mehndi',6000,240,'To the elbow, by appointment','bridal','Bridal mehndi covering both arms']],
+Hair:[['Wash and blow dry',500,45],['Haircut',600,45],['Oil massage and wash',700,60],['Keratin treatment',4500,180]],
+Skin:[['Clean-up',600,40],['Facial',1200,60],['Full arms wax',400,30]],
+Threading:[['Eyebrows',60,10],['Upper lip',40,5],['Full face',250,25]]};
+const pic={Hair:['hair','A stylist drying hair with a round brush'],Skin:['skin','A clay mask being brushed on during a facial'],Threading:['room','A bright salon with three plum chairs in front of a long mirror']},all={};for(const k in S)S[k].forEach(x=>all[x[0]]=x);
+const add=x=>`<button type="button" class="add" data-s="${x[0]}" aria-pressed="false">Add</button>`;
+$('row0').insertAdjacentHTML('beforeend',S.Mehndi.map(x=>`<article class="sty"><div class="im"><img src="img/${x[4]}.webp" alt="${x[5]}" width="760" height="950"></div><h3>${x[0].replace(' mehndi','')}</h3><div><p><b>${rs(x[1])}</b>${x[3]}, ${hm(x[2])}</p>${add(x)}</div></article>`).join(''));
+$('list').innerHTML=['Hair','Skin','Threading'].map(k=>`<div class="grp"><div><h3>${k}</h3><img src="img/${pic[k][0]}.webp" alt="${pic[k][1]}" width="900" height="640" loading="lazy"></div><div>${S[k].map(x=>`<div class="ser"><h4>${x[0]}<small>${hm(x[2])}</small></h4><b>${rs(x[1])}</b>${add(x)}</div>`).join('')}</div></div>`).join('');
+const SHUT=1200,T=[660,720,780,840,900,960,1020,1080,1140];
+const days=[];for(let i=0;days.length<8;i++){const d=K.day(i);if(d.w!==1&&!(i===0&&K.mins>1080))days.push(d)}
+let s={on:[],d:0,m:null,step:0};
+const L=()=>s.on.map(k=>all[k]),sum=()=>L().reduce((a,x)=>a+x[1],0),len=()=>L().reduce((a,x)=>a+x[2],0);
+const ok=(d,m)=>m+len()<=SHUT&&!(d.i===0&&m<K.mins+30);
+function bill(){const n=s.on.length;for(const b of document.querySelectorAll('.add')){const y=s.on.includes(b.dataset.s);b.setAttribute('aria-pressed',y);b.textContent=y?'Added':'Add';b.setAttribute('aria-label',(y?'Remove ':'Add ')+b.dataset.s)}K.count($('db'),sum());$('ds').textContent=`${n} ${n===1?'service':'services'}, ${hm(len())}`;$('dock').classList.toggle('off',!n);document.body.classList.toggle('has',!!n)}
+function toggle(k){s.on=s.on.includes(k)?s.on.filter(x=>x!==k):[...s.on,k];if(s.m!==null&&!ok(days[s.d],s.m))s.m=null;bill()}
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('.add');if(b){toggle(b.dataset.s);K.pop(b)}});
+const sh=K.sheet($('dlg'));let lenis=null;$('dlg').addEventListener('close',()=>lenis&&lenis.start());
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{s.step=0;if(s.on.length&&!T.some(m=>ok(days[s.d],m)))s.d=Math.min(1,days.length-1);sheet();lenis&&lenis.stop();sh.open()});
+const msg=()=>{const d=days[s.d];return `Assalamu alaikum, I'd like to visit on ${d.name}, ${d.date} at ${K.clock(s.m).replace(':00','')}.\n\n${L().map(x=>'• '+x[0]).join('\n')}\n\nAbout ${hm(len())}, ${rs(sum())}. Is that time free?`};
+const lines=()=>L().map(x=>`<div class="ln"><span>${x[0]}</span><b>${rs(x[1])}</b><button type="button" data-x="${x[0]}" aria-label="Remove ${x[0]}">×</button></div>`).join('');
+function sheet(){const none=!s.on.length;$('dt').textContent=none?'What would you like?':s.step?'Your message is ready':'Pick a day and time';
+ $('din').innerHTML=none?`${Object.keys(S).map(k=>`<p class="q">${k}</p>${S[k].map(x=>`<div class="ln"><span>${x[0]}</span><b>${rs(x[1])}</b><button type="button" class="add" style="width:auto;margin:3px 0;color:#fff;font-size:18px" data-a="${x[0]}" aria-label="Add ${x[0]}">Add</button></div>`).join('')}`).join('')}`
+ :s.step?`<p class="msg">${K.esc(msg())}</p><button type="button" class="btn red" id="cp">Copy message</button><button type="button" class="btn line" id="bk">Change the time</button><p class="say2" id="cs" role="status"></p><p class="fine">On a real salon's site this opens WhatsApp with the message filled in. This is a concept, so nothing is sent.</p>`
+ :`${lines()}<div class="tot"><b>${rs(sum())}</b><span>about ${hm(len())}</span></div><p class="q" style="margin-top:0">Which day?</p><div class="days">${days.map((d,i)=>`<button type="button" data-d="${i}" aria-pressed="${i===s.d}" aria-label="${d.name}, ${d.date}">${d.short}<small>${d.date}</small></button>`).join('')}</div><p class="q">Start at</p><div class="tms">${T.map(m=>`<button type="button" class="tm" data-m="${m}" aria-pressed="${m===s.m}" ${ok(days[s.d],m)?'':'disabled'}>${K.clock(m).replace(':00','')}</button>`).join('')}</div><p class="fine">We close at 8 PM, so later starts are crossed out when your visit wouldn't finish in time.</p><button type="button" class="btn red" id="nx" ${s.m===null?'disabled':''}>See my message</button>`}
+$('din').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset,at=$('din').scrollTop;
+ if(b.id==='cp')return K.copy(msg(),$('cs'),'Copied. Paste it into WhatsApp.');
+ if(b.id==='nx'){s.step=1;sheet();$('din').scrollTop=0;K.panel($('din'),1);$('cp').focus();return}
+ if(b.id==='bk'){s.step=0;sheet();K.panel($('din'),-1);$('din').querySelector('.days [aria-pressed=true]').focus();return}
+ if(x.a){toggle(x.a);if(!T.some(m=>ok(days[s.d],m)))s.d=1;sheet();$('din').scrollTop=0;$('dlg').querySelector('.x').focus();return}
+ if(x.x){toggle(x.x);sheet();$('dlg').querySelector('.x').focus()}
+ else if(x.d){s.d=+x.d;if(s.m!==null&&!ok(days[s.d],s.m))s.m=null;sheet();$('din').querySelector(`[data-d="${x.d}"]`).focus()}
+ else if(x.m){s.m=+x.m;sheet();$('din').querySelector(`[data-m="${x.m}"]`).focus()}
+ $('din').scrollTop=at};
+
+// ---- The mehndi round, worked out from circles and petals
+const P=(r,a)=>`${(r*Math.cos(a)).toFixed(1)} ${(r*Math.sin(a)).toFixed(1)}`,TAU=Math.PI*2;
+const petals=(n,r0,r1,w,sh=0,belly=.55)=>Array.from({length:n},(_,k)=>{const a=(k+sh)*TAU/n,m=r0+(r1-r0)*belly;return `M${P(r0,a-w*.35)}C${P(m,a-w*1.5)} ${P(r1*.95,a-w*.55)} ${P(r1,a)}C${P(r1*.95,a+w*.55)} ${P(m,a+w*1.5)} ${P(r0,a+w*.35)}`}).join('');
+const scal=(n,r,h)=>`M${P(r,0)}`+Array.from({length:n},(_,k)=>`Q${P(r+h,(k+.5)*TAU/n)} ${P(r,(k+1)*TAU/n)}`).join('');
+const ring=r=>`M${r} 0A${r} ${r} 0 1 1 ${-r} 0A${r} ${r} 0 1 1 ${r} 0`;
+const curls=(n,r,z)=>Array.from({length:n},(_,k)=>{const a=k*TAU/n;return [-1,1].map(d=>`M${P(r,a)}C${P(r+z*.7,a+d*.02)} ${P(r+z,a+d*.10)} ${P(r+z*.72,a+d*.13)}C${P(r+z*.5,a+d*.14)} ${P(r+z*.45,a+d*.085)} ${P(r+z*.66,a+d*.08)}`).join('')}).join('');
+const dots=(n,r,z,sh=0)=>`<g fill="currentColor" stroke="none">${Array.from({length:n},(_,k)=>{const [x,y]=P(r,(k+sh)*TAU/n).split(' ');return `<circle cx="${x}" cy="${y}" r="${z}"/>`}).join('')}</g>`;
+const lace=[ring(26),petals(8,30,84,.3),ring(92),scal(16,98,26),petals(16,128,184,.15,.5),petals(16,136,168,.08,.5),ring(196),ring(206),scal(24,212,24),petals(24,238,316,.1,.5),petals(24,250,292,.05,.5),scal(48,326,14),ring(342),curls(16,350,86),petals(16,356,466,.1,.5),petals(16,366,430,.05,.5),scal(64,478,14)];
+document.querySelectorAll('[data-m]').forEach(v=>v.innerHTML=`<g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" class="spin">${lace.map(d=>`<path d="${d}"/>`).join('')}${dots(8,0,0)+dots(16,112,4)+dots(24,226,3.6)+dots(16,452,5)+dots(48,334,2.4,.5)}<circle r="9" fill="currentColor" stroke="none"/></g>`);
+
+// ---- Motion. Without it, or with reduced motion asked for, everything is simply there.
+if(K.calm||!window.gsap){$('act').classList.add('still')}
+else{
+ document.body.classList.add('moves');gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
+ if(window.Lenis){lenis=new Lenis({lerp:.11,anchors:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+ const ready=ps=>ps.forEach(p=>{const n=p.getTotalLength();gsap.set(p,{strokeDasharray:n+1,strokeDashoffset:n+1})});
+ // The curtain: pattern draws on load, then scrolling gathers the cloth to the sides
+ const cloth=gsap.utils.toArray('.cur path');ready(cloth);
+ const per=lace.length;gsap.to(cloth,{strokeDashoffset:0,duration:2.6,ease:'power2.inOut',delay:i=>(i%per)*.07});
+ gsap.from('.cur circle',{opacity:0,duration:.6,delay:1.6});
+ gsap.from('.first',{autoAlpha:0,y:14,duration:.8,delay:1,ease:'power3.out'});
+ const act=gsap.timeline({scrollTrigger:{trigger:'#act',start:'top top',end:'+=170%',pin:'.stick',scrub:.4}});
+ act.to('.cur .spin',{rotation:24,svgOrigin:'0 0',duration:.5,ease:'none'},0).to('.first',{autoAlpha:0,duration:.12},0)
+  .to('.cur',{scaleX:.07,duration:.8,ease:'power2.inOut'},.12).fromTo('.photo',{scale:1.28},{scale:1,duration:1,ease:'none'},0)
+  .from('.open h1',{yPercent:60,autoAlpha:0,duration:.3,ease:'power2.out'},.62).from('.open p',{y:30,autoAlpha:0,duration:.25,ease:'power2.out'},.74);
+ const mm=gsap.matchMedia();
+ mm.add('(min-width:901px)',()=>{
+  const row=$('row0'),v=$('vine'),far=()=>row.scrollWidth-innerWidth;
+  const W=row.scrollWidth,H=row.offsetHeight,y=H*.27,st=230,x0=row.querySelector('.lead').offsetLeft+row.querySelector('.lead').offsetWidth+10;let d=`M${x0} ${y}`,leaf='';
+  for(let x=x0,k=0;x<W;x+=st,k++){const u=k%2?1:-1;d+=`C${x+st*.3} ${y+u*H*.2} ${x+st*.7} ${y+u*H*.2} ${x+st} ${y}`;const cx=x+st*.5,cy=y+u*H*.15;leaf+=`M${cx} ${cy}c${20} ${u*10} ${52} ${u*46} ${30} ${u*84}c${-40} ${-u*18} ${-52} ${-u*50} ${-30} ${-u*84}M${cx} ${cy}c${-34} ${u*8} ${-50} ${-u*34} ${-22} ${-u*38}c${18} 0 ${16} ${u*24} 0 ${u*20}`}
+  v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.style.width=W+'px';v.innerHTML=`<g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="${d}"/><path d="${leaf}" stroke-width="3"/></g>`;
+  const vp=[...v.querySelectorAll('path')];ready(vp);
+  const go=gsap.to(row,{x:()=>-far(),ease:'none',scrollTrigger:{trigger:'#mehndi',start:'top top',end:()=>'+='+far(),pin:true,scrub:.5,invalidateOnRefresh:true}});
+  gsap.to(vp,{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:'#mehndi',start:'top 60%',end:()=>'+='+(far()+innerHeight*.4),scrub:.5}});
+  gsap.utils.toArray('.sty').forEach((c,i)=>{gsap.fromTo(c.querySelector('img'),{scale:1.35,xPercent:-9},{scale:1.15,xPercent:9,ease:'none',scrollTrigger:{trigger:c,containerAnimation:go,start:'left right',end:'right left',scrub:true}});gsap.from(c,{y:i%2?-90:90,rotation:i%2?3:-3,ease:'power2.out',scrollTrigger:{trigger:c,containerAnimation:go,start:'left 105%',end:'left 60%',scrub:true}})});
+  // Keyboard focus inside the sideways strip brings that card into view
+  const f=e=>{const t=go.scrollTrigger,c=e.target.closest('.sty');if(!c||!e.target.matches(':focus-visible'))return;const p=Math.min(1,Math.max(0,(c.offsetLeft-innerWidth*.3)/far()));row.parentNode.scrollLeft=0;const to=t.start+p*(t.end-t.start);lenis?lenis.scrollTo(to,{immediate:true}):scrollTo(0,to)};row.addEventListener('focusin',f);
+  return()=>{row.removeEventListener('focusin',f);v.innerHTML=''}});
+ mm.add('(max-width:900px)',()=>{gsap.utils.toArray('.sty .im').forEach(c=>gsap.fromTo(c,{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',duration:.9,ease:'power3.out',scrollTrigger:{trigger:c,start:'top 88%'}}))});
+ // Service rows rise in, photos open like a blind
+ gsap.utils.toArray('.ser').forEach(r=>gsap.from(r,{y:46,opacity:.15,duration:.7,ease:'power3.out',scrollTrigger:{trigger:r,start:'top 92%'}}));
+ gsap.utils.toArray('.grp img').forEach(r=>gsap.fromTo(r,{clipPath:'inset(0 0 100% 0 round 18px)'},{clipPath:'inset(0 0 0% 0 round 18px)',duration:1,ease:'power3.inOut',scrollTrigger:{trigger:r.parentNode,start:'top 75%'}}));
+ gsap.utils.toArray('.svc h2,.end h2,.lead h2').forEach(h=>gsap.from(h,{yPercent:40,opacity:.1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 90%'}}));
+ // Words light up one after another
+ $('lit').innerHTML=$('lit').textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');
+ gsap.fromTo('#lit span',{opacity:.28,y:12},{opacity:1,y:0,stagger:.1,ease:'none',scrollTrigger:{trigger:'#only',start:'top 55%',end:'top 0%',scrub:.4}});
+ gsap.from('.only li',{y:60,opacity:.2,stagger:.06,duration:.7,ease:'power3.out',scrollTrigger:{trigger:'.only ul',start:'top 90%'}});
+ const last=gsap.utils.toArray('.end path');ready(last);gsap.to(last,{strokeDashoffset:0,stagger:.05,ease:'none',scrollTrigger:{trigger:'.end',start:'top 80%',end:'bottom bottom',scrub:.6}});gsap.to('.end .spin',{rotation:60,svgOrigin:'0 0',ease:'none',scrollTrigger:{trigger:'.end',start:'top bottom',end:'bottom bottom',scrub:1}});
+ addEventListener('load',()=>ScrollTrigger.refresh());
+}
+K.keep(()=>({s}),d=>{if(d&&d.s){s={...s,...d.s};s.on=s.on.filter(k=>all[k])}bill()});
+}
+</script>
+</body>
+</html>

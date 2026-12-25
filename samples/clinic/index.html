@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daant Dost Dental</title>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' https: blob: data:; img-src 'self' data: blob:; font-src 'self' data:; object-src 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="kit.css">
+<style>
+:root{color-scheme:light;--ink:#14231f;--soft:#56655f;--line:#d9e0dd;--a:#0b6b62;--wash:#f3f6f5}
+body{background:#fff;color:var(--ink);font:400 17px/1.55 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-weight:500;letter-spacing:-.022em;line-height:1.14}h1{font-size:clamp(36px,4.5vw,60px);letter-spacing:-.035em;line-height:1.06}h2{font-size:clamp(26px,2.5vw,34px)}h3{font-size:19px;letter-spacing:-.01em}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px}
+.concept{max-width:none;color:var(--soft);font-size:14px;text-align:center;padding:8px 16px;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:30px;height:84px}.logo{margin-right:auto;display:flex;gap:10px;align-items:center;min-height:44px;text-decoration:none;font-weight:600;font-size:19px;letter-spacing:-.02em}.logo svg{width:22px}
+nav{display:flex;gap:4px}nav a,.call{padding:11px 12px;text-decoration:none}.call{font-variant-numeric:tabular-nums;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border:0;border-radius:8px;background:var(--a);color:#fff;font-weight:600;text-decoration:none;transition:background-color .15s}.btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px #9fafa9}
+.hero{padding-block:clamp(28px,5vw,72px) clamp(64px,8vw,120px)}.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(36px,7vw,112px);align-items:start}
+.say{position:sticky;top:48px}.say h1{margin-bottom:22px}.say>p{color:var(--soft);font-size:19px;max-width:38ch}
+.now{display:flex;gap:10px;align-items:center;color:var(--ink)!important;font-size:17px!important;margin-top:34px}.now i{width:8px;height:8px;border-radius:50%;background:#a9b5b0}.now.open i{background:#1f9d63}
+.fast{margin-top:34px;border-top:1px solid var(--line);padding-top:20px}.fast>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.fast button{border:1px solid #9fafa9;border-radius:8px;background:#fff;min-height:58px;padding:7px 16px;font-weight:600;line-height:1.25;text-align:left;transition:border-color .15s,background-color .15s}.fast small{display:block;font-weight:400;font-size:15px;color:var(--soft)}
+.book{border:1px solid var(--line);border-radius:14px;overflow:hidden;scroll-margin-top:16px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}.steps button{border:0;background:none;min-height:54px;padding:8px 6px;color:var(--soft);font-size:16px;border-bottom:2px solid transparent;margin-bottom:-1px}.steps button:disabled{cursor:default}.steps [aria-current]{color:var(--ink);font-weight:600;border-color:var(--a)}.steps .did{color:var(--a);font-weight:500}
+.pane{padding:26px clamp(18px,2.6vw,30px) 28px;min-height:430px}.pane h3{font-size:24px;letter-spacing:-.02em;margin-bottom:14px;outline:0}
+.pick{display:grid;grid-template-columns:1fr auto;gap:0 16px;width:100%;border:0;border-top:1px solid var(--line);background:none;text-align:left;padding:12px 8px;margin:0;min-height:62px;transition:background-color .15s}.pick b{font-weight:600}.pick span{font-variant-numeric:tabular-nums}.pick small{grid-column:1/-1;font-size:15px;color:var(--soft)}.pick[aria-pressed=true]{background:var(--wash)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.days button{border:0;background:none;min-height:78px;padding:6px 0;line-height:1.25;font-size:14px;color:var(--soft);border-radius:8px}.days b{display:block;font-size:21px;font-weight:500;color:var(--ink)}.days .pill-bg{background:var(--a);border-radius:8px}.days [aria-pressed=true],.days [aria-pressed=true] b{color:#fff}
+.part{margin:20px 0 9px;color:var(--soft)}.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.slot{border:1px solid #9fafa9;background:#fff;border-radius:8px;min-height:46px;font-variant-numeric:tabular-nums;padding:0}.slot:disabled{border-color:transparent;background:var(--wash);color:#6b7a74;text-decoration:line-through;cursor:not-allowed}.slot[aria-pressed=true]{background:var(--a);border-color:var(--a);color:#fff}
+.f{display:block;font-weight:500;margin-bottom:16px}.f input:not([type=checkbox]){display:block;width:100%;min-height:50px;border:1px solid #84948e;border-radius:8px;padding:10px 14px;margin-top:6px;font-size:17px;background:#fff}.f [aria-invalid=true]{border-color:#b3261e}.f em{display:block;font-style:normal;color:#b3261e;font-weight:500}.ok{display:grid;grid-template-columns:24px 1fr;gap:12px;cursor:pointer;padding:6px 0;line-height:1.45}.ok input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--a)}
+.foot{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}.fin svg{width:52px;margin-bottom:18px}.fin p{color:var(--soft)}
+.sum{border-top:1px solid var(--line);background:var(--wash)}.sum dl{display:grid;grid-template-columns:1.3fr 1.5fr 1fr;gap:14px;padding:15px clamp(18px,2.6vw,30px)}.sum dt{font-size:14px;color:var(--soft)}.sum dd{font-weight:600;line-height:1.3}.sum .no{font-weight:400;color:var(--soft)}
+section{padding-block:clamp(48px,6vw,88px);border-top:1px solid var(--line)}section .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px clamp(30px,6vw,96px)}section h2+p{color:var(--soft);margin-top:12px}
+.more button{display:grid;grid-template-columns:1fr auto 64px;gap:16px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:14px 0;min-height:70px;transition:background-color .15s}.more button:first-child{border-top:1px solid var(--line)}.more span{font-weight:500;font-size:19px}.more small{display:block;color:var(--soft);font-weight:400;font-size:16px}.more b{font-weight:500;font-variant-numeric:tabular-nums}.more i{font-style:normal;color:var(--a);font-weight:600;text-align:right}
+ol.v li{display:grid;grid-template-columns:90px 1fr;gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--line)}ol.v li:first-child{border-top:1px solid var(--line)}ol.v b{font-weight:500;color:var(--a);grid-row:span 2}ol.v p{color:var(--soft)}
+.wide{width:100%;aspect-ratio:2.6;object-fit:cover;object-position:50% 62%}
+table{border-collapse:collapse;width:100%}td{padding:11px 0;border-bottom:1px solid var(--line);vertical-align:top}td:last-child{text-align:right;font-variant-numeric:tabular-nums}.today{font-weight:600}
+.find{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px)}.find li{padding:11px 0;border-bottom:1px solid var(--line)}.sos{margin-top:24px}.sos p{margin-top:6px}
+summary{cursor:pointer;padding:15px 0;font-weight:500;font-size:19px}details{border-bottom:1px solid var(--line)}details p{padding-bottom:18px;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--soft);font-size:15px}footer p+p{margin-top:8px}
+.dock{display:none}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:#08554e}.btn.line:hover,.pick:hover,.more button:hover,.fast button:hover{background:var(--wash)}.slot:not(:disabled):not([aria-pressed=true]):hover,.fast button:hover{border-color:var(--a)}nav a:hover,.call:hover{text-decoration:underline;text-underline-offset:5px}}
+@media(max-width:940px){nav{display:none}.hero .wrap,section .wrap{grid-template-columns:minmax(0,1fr)}.say{position:static}.dock{display:flex;gap:10px;position:fixed;inset:auto 0 0;z-index:4;background:#fff;border-top:1px solid var(--line);padding:10px 16px max(10px,env(safe-area-inset-bottom));transition:transform .2s,visibility .2s}.dock .btn{flex:1}.dock.off{transform:translateY(110%);visibility:hidden}footer{padding-bottom:110px}}
+@media(max-width:560px){header .btn{display:none}header .wrap{height:64px}.slots{grid-template-columns:repeat(3,1fr)}.days{gap:0}.days button{font-size:13px}.days b{font-size:19px}.find{grid-template-columns:minmax(0,1fr)}.sum dl{gap:10px}.sum dd{font-size:15px}.wide{aspect-ratio:1.5}.fast button{flex:1;padding-inline:10px}.steps button{font-size:15px}}
+</style>
+</head>
+<body>
+<p class="concept">Concept site by Nouf Shah. This clinic is invented, so its prices, times and phone number are samples.</p>
+<header><div class="wrap"><a class="logo" href="#top"><svg viewBox="10 14 180 190" aria-hidden="true"><path fill="#0b6b62" d="M100 30C70 8 24 20 22 74c-2 42 18 54 24 104 4 40 28 46 36 10 5-26 31-26 36 0 8 36 32 30 36-10 6-50 26-62 24-104C176 20 130 8 100 30Z"/></svg>Daant Dost</a><nav aria-label="Main"><a href="#prices">Prices</a><a href="#first">First visit</a><a href="#find">Hours and address</a></nav><a class="call" href="tel:+912255500142">022 5550 0142</a></div></header>
+<main id="top">
+<div class="hero"><div class="wrap"><div class="say"><h1>A dentist who explains before touching a tooth</h1><p>Check-ups, cleaning, fillings and braces for the whole family. You know the price before you sit down.</p><p class="now" id="now"><i></i><span>Open Monday to Saturday</span></p>
+<div class="fast"><h3>Next free check-ups, ₹400</h3><div id="fast"></div></div></div>
+<div class="book" id="book"><div class="steps" id="steps"><button type="button">Treatment</button><button type="button">Day and time</button><button type="button">Details</button></div><form class="pane" id="pane" novalidate></form><aside class="sum" id="sum" aria-label="Your visit so far"></aside></div></div></div>
+<img class="wide" src="img/hero.webp" alt="A bright dental treatment room with a teal chair beside a wide window" width="1200" height="1000" loading="lazy">
+<section id="prices" style="border:0"><div class="wrap"><div><h2>Prices</h2><p>If you need anything more, you get the new price on paper first and can take it home to think about.</p></div><div class="more" id="more"></div></div></section>
+<section id="first"><div class="wrap"><div><h2>Your first visit</h2><p>About 30 minutes.</p></div><ol class="v"><li><b>5 min</b><h3>Tell us what hurts</h3><p>Allergies, medicines and anything that worries you.</p></li><li><b>15 min</b><h3>We look, you watch</h3><p>A small camera puts your teeth on the screen, so you see what we see.</p></li><li><b>10 min</b><h3>You decide</h3><p>You leave with a written plan and prices. Nothing starts until you say so.</p></li></ol></div></section>
+<section id="find"><div class="wrap"><h2>Hours and address</h2><div class="find"><table id="hours"></table><div><ul><li>Shop 4, Example Lane, Mumbai (sample address)</li><li>Ground floor, one step at the door, ramp inside</li><li>Two-wheeler parking on the left of the lane</li><li>Pay by UPI, card or cash after your visit</li></ul><div class="sos"><h3>Swelling, fever or bleeding that won't stop?</h3><p>Don't wait for a slot. Call 022 5550 0142, or go to the nearest hospital if we're closed.</p></div></div></div></div></section>
+<section id="privacy"><div class="wrap"><h2>How we use your details</h2><div><details open><summary>What do we ask for, and why?</summary><p>Your name, mobile number, reason for visit and chosen time. We use them to confirm, move or remind you about this appointment, and not for offers.</p></details><details><summary>Can you change your mind?</summary><p>Yes. Take back your consent on this site or at the desk, as easily as you gave it, and we delete the request.</p></details><details><summary>What are your rights?</summary><p>Ask to see, correct or erase what we hold. If we don't put it right, you can complain to the Data Protection Board of India.</p></details></div></div></section>
+</main>
+<footer><div class="wrap"><p>Daant Dost Dental is a concept, not a real clinic. Nothing you type here is sent or stored.</p><p>Designed and built by Nouf Shah. Stock photo by Benyamin Bohlouli, from Unsplash.</p></div></footer>
+<div class="dock off" id="dock"><a class="btn line" href="tel:+912255500142">Call</a><a class="btn" href="#book">Book a visit</a></div>
+<script src="kit.js"></script>
+<script>
+{
+const {$,ist,mins,D}=K;
+const T=[['Check-up','₹400',30,'With a camera look','check'],['Cleaning and polish','₹1,200',45,'Scaling, then a polish','clean'],['Tooth-coloured filling','from ₹1,500',45,'Per tooth','fill'],['Braces advice','₹500',30,'Plan and price to take home','braces'],['Tooth pain','₹400',30,'X-ray is ₹250 if needed'],["Child's visit",'₹300',30,'Under 10 years'],['Root canal','from ₹5,000',60,'Per tooth, crown separate'],['Tooth removal','from ₹900',45,'Simple cases']];
+const am=[600,630,660,690,720,750],pm=[1020,1050,1080,1110,1140,1170,1200];
+const all=[];for(let i=0;all.length<7;i++){const d=K.day(i);if(d.w&&!(i===0&&mins>(d.w===6?720:1170)))all.push(d)}
+const free=(d,t)=>!(((d.n*7+t/30*5)%11)<4)&&!(d.i===0&&t<mins+30),times=d=>d.w===6?am:[...am,...pm];
+let s={step:0,t:null,d:0,m:null,name:'',phone:'',ok:false,err:{}},dir=1;
+const when=()=>s.m===null?'':all[s.d].i<2?`${all[s.d].label.toLowerCase()}, ${all[s.d].date},`:`${all[s.d].label}, ${all[s.d].date},`;
+const next=[];for(let i=0;i<all.length&&next.length<3;i++)for(const t of times(all[i]))if(free(all[i],t)&&next.length<3&&!next.some(n=>n[0]===i&&t-n[1]<120))next.push([i,t]);
+$('fast').innerHTML=next.map(([i,t],k)=>`<button type="button" data-k="${k}">${K.clock(t)}<small>${all[i].i<2?all[i].label:all[i].short+' '+all[i].date}</small></button>`).join('');
+$('fast').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=next[b.dataset.k];s.t=0;s.d=n[0];s.m=n[1];move(2,true)};
+const pick=i=>`<button type="button" class="pick" data-t="${i}" aria-pressed="${s.t===i}"><b>${T[i][0]}</b><span>${T[i][1]}</span><small>${T[i][3]}, ${T[i][2]} min</small></button>`;
+const V=[
+()=>`<h3 tabindex="-1">What do you need?</h3><div class="picks">${T.map((_,i)=>pick(i)).join('')}</div>`,
+()=>{const d=all[s.d],row=(n,a)=>`<p class="part">${n}</p><div class="slots">${a.map(t=>`<button type="button" class="slot" data-m="${t}" aria-pressed="${s.m===t}" ${free(d,t)?'':'disabled'}>${K.clock(t)}</button>`).join('')}</div>`;
+ return `<h3 tabindex="-1">When suits you?</h3><div class="days has-pill" id="days">${all.map((x,i)=>`<button type="button" data-d="${i}" aria-pressed="${i===s.d}" aria-label="${x.label}, ${x.date}">${x.short}<b>${x.n}</b>${x.m}</button>`).join('')}</div><div id="slots">${row('Morning',am)}${d.w===6?'<p class="part">Saturdays are mornings only.</p>':row('Evening',pm)}</div><div class="foot"><button type="button" class="btn line" data-go="0">Back</button></div>`},
+()=>`<h3 tabindex="-1">Who is coming?</h3><label class="f" for="name">Full name<input id="name" autocomplete="name" value="${K.esc(s.name)}" aria-invalid="${!!s.err.name}"><em>${s.err.name||''}</em></label><label class="f" for="phone">Mobile number, for the confirmation<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98765 43210" value="${K.esc(s.phone)}" aria-invalid="${!!s.err.phone}"><em>${s.err.phone||''}</em></label><div class="f" style="font-weight:400"><label class="ok" for="ok"><input type="checkbox" id="ok" ${s.ok?'checked':''}><span>The clinic may use these details to arrange this appointment. <a href="#privacy">How we use them</a></span></label><em>${s.err.ok||''}</em></div><div class="foot"><button type="button" class="btn line" data-go="1">Back</button><button class="btn">Request this visit</button></div>`,
+()=>`<div class="fin"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#0b6b62"/><path id="tick" d="M19 33l9 9 18-20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 tabindex="-1">Request ready, ${K.esc(s.name.trim())}</h3><p>${T[s.t][0]}, ${when()} at ${K.clock(s.m)}. On a real clinic's site, this would now reach the front desk and you'd get a confirmation by message. This is a concept, so nothing was sent.</p><div class="foot"><button type="button" class="btn line" data-go="1">Change the time</button><button type="button" class="btn" data-new>Book another</button></div></div>`];
+function draw(){
+ $('pane').innerHTML=V[s.step]();const dn=$('days');if(dn)K.pill(dn);
+ [...$('steps').children].forEach((b,i)=>{b.className=i<s.step?'did':'';i===s.step?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');b.disabled=s.step===3||i>s.step&&!(i===1&&s.t!==null)&&!(i===2&&s.t!==null&&s.m!==null)});
+ const row=(a,b,n)=>`<div><dt>${a}</dt><dd class="${b?'':'no'}">${b||n}</dd></div>`;
+ $('sum').innerHTML=`<dl>${row('For',s.t!==null&&T[s.t][0],'Not chosen')}${row('When',s.m!==null&&`${all[s.d].short} ${all[s.d].date}, ${K.clock(s.m)}`,'Not chosen')}${row('Price',s.t!==null&&T[s.t][1],'You see it first')}</dl>`;
+}
+function move(n,scroll){dir=n<s.step?-1:1;s.step=n;s.err={};draw();K.panel($('pane'),dir);const h=$('pane').querySelector('h3');h.focus({preventScroll:true});const top=$('steps').getBoundingClientRect().top;if(scroll||top<70||top>innerHeight*.6)$('book').scrollIntoView({block:'start'});if(n===3)K.go($('tick'),{pathLength:[0,1]},{duration:.5,delay:.15})}
+$('steps').onclick=e=>{const i=[...$('steps').children].indexOf(e.target.closest('button'));if(i>=0&&i!==s.step)move(i)};
+$('pane').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
+ if(x.t){s.t=+x.t;move(s.m===null?1:2)}
+ else if(x.d){s.d=+x.d;s.m=null;for(const y of $('days').querySelectorAll('button'))y.setAttribute('aria-pressed',y===b);K.pill($('days'));const o=document.createElement('div');o.innerHTML=V[1]();$('slots').innerHTML=o.querySelector('#slots').innerHTML;K.panel($('slots'),1)}
+ else if(x.m){s.m=+x.m;move(2)}else if(x.go)move(+x.go);else if('new' in x){s={...s,t:null,m:null,name:'',phone:'',ok:false};move(0)}};
+$('pane').oninput=()=>{s.name=$('name').value;s.phone=$('phone').value;s.ok=$('ok').checked};
+$('pane').onsubmit=e=>{e.preventDefault();if(s.step!==2)return;s.err={};if(!s.name.trim())s.err.name='Add the name of the person coming.';if(!K.mobile(s.phone))s.err.phone='Add a 10-digit Indian mobile number.';if(!s.ok)s.err.ok='Tick this so the clinic may contact you.';
+ const f=Object.keys(s.err)[0];if(f){draw();$(f).focus();return}s.phone='';move(3)};
+const start=i=>{s.t=i;s.step=0;move(s.m===null?1:2,true)};
+$('more').innerHTML=T.map((t,i)=>`<button type="button" data-i="${i}"><span>${t[0]}<small>${t[3]}, ${t[2]} minutes</small></span><b>${t[1]}</b><i>Book</i></button>`).join('');
+$('more').onclick=e=>{const b=e.target.closest('[data-i]');if(b)start(+b.dataset.i)};
+const hrs=d=>d===0?'Closed':d===6?'10 AM to 1:30 PM':'10 AM to 1:30 PM<br>5 PM to 8:30 PM';
+$('hours').innerHTML=[1,2,3,4,5,6,0].map(d=>`<tr class="${d===ist.getDay()?'today':''}"><td>${D[d]}${d===ist.getDay()?', today':''}</td><td>${hrs(d)}</td></tr>`).join('');
+const w=ist.getDay(),open=w&&((mins>=600&&mins<810)||(w<6&&mins>=1020&&mins<1230));
+$('now').classList.toggle('open',!!open);$('now').lastChild.textContent=open?`Open now, until ${mins<810?'1:30 PM':'8:30 PM'}`:w===0||(w===6&&mins>=810)?'Closed now, open Monday at 10 AM':mins<600?'Closed now, open today at 10 AM':mins<1020?'Lunch break, open again at 5 PM':'Closed now, open tomorrow at 10 AM';
+const io=new IntersectionObserver(e=>$('dock').classList.toggle('off',e[0].isIntersecting),{threshold:.05});io.observe($('book'));
+K.keep(()=>({s}),d=>{if(d&&d.s)s={...s,...d.s,err:{}};draw()});
+}
+</script>
+</body>
+</html>
