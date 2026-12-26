@@ -1,4 +1,4 @@
-# Nouf Shah: websites for small businesses
+# Made by Nouf: websites for small businesses
 
 Live site: https://iinoufshahii.github.io/websites/
 
