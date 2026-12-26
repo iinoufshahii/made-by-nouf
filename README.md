@@ -2,7 +2,7 @@
 
 Live site: https://iinoufshahii.github.io/websites/
 
-A 3D Mumbai road where each shop opens a working sample website. The clinic, classes, salon and kitchen are invented businesses.
+A 3D Mumbai road where each shop opens a working sample website. The clinic, classes, salon and kitchen are invented businesses. The Portfolio shop opens the creative side of https://iinoufshahii.github.io/.
 
 - `index.html`: the main page. Contact details are in `SITE`, projects are in `W`, prices are in `PRICE`.
 - `samples/`: the sites inside the shops.
