@@ -1,6 +1,6 @@
 # Made by Nouf: websites for small businesses
 
-Live site: https://iinoufshahii.github.io/websites/
+Live site: https://iinoufshahii.github.io/made-by-nouf/
 
 A 3D Mumbai road where each shop opens a working sample website. The clinic, classes, salon and kitchen are invented businesses. The two portfolio shops open the developer and creative sides of https://iinoufshahii.github.io/.
 
